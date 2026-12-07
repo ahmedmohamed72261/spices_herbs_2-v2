@@ -17,7 +17,7 @@ export default function FloatingWhatsApp() {
       initial={{ opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className={`fixed bottom-8 ${positionClass} z-40 flex flex-col items-end gap-3`}
+      className={`fixed bottom-6 ${positionClass} z-40 flex flex-col items-end gap-2`}
     >
       {/* Chat Bubble Tooltip */}
       <motion.div
@@ -53,9 +53,9 @@ export default function FloatingWhatsApp() {
           delay: 0.1,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#25d366] to-[#1fbd5a] text-white shadow-[0_20px_45px_rgba(37,211,102,0.3)] ring-2 ring-white/20 transition-all duration-300 hover:ring-white/40 focus:outline-none focus:ring-4 focus:ring-[#25d366]/50 group`}
+        className={`relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#25d366] to-[#1fbd5a] text-white shadow-[0_16px_36px_rgba(37,211,102,0.3)] ring-2 ring-white/25 transition-all duration-300 hover:ring-white/50 focus:outline-none focus:ring-4 focus:ring-[#25d366]/50 group`}
       >
-        <FaWhatsapp className="h-7 w-7 transition-transform duration-300 group-hover:scale-110" />
+        <FaWhatsapp className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" />
 
         {/* Pulse Ring Animation */}
         <motion.div

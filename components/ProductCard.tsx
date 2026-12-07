@@ -1,8 +1,8 @@
-import { FC } from 'react';
-import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
-import { getAssetUrl } from '@/lib/api';
-import { useAppStore } from '@/store';
+import { FC } from "react";
+import Link from "next/link";
+import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import { getAssetUrl } from "@/lib/api";
+import { useAppStore } from "@/store";
 
 interface ProductCardProps {
   id: number | string;
@@ -11,7 +11,6 @@ interface ProductCardProps {
   description: string;
   image?: string | null;
   isFeatured?: boolean;
-
 }
 
 const ProductCard: FC<ProductCardProps> = ({
@@ -23,53 +22,56 @@ const ProductCard: FC<ProductCardProps> = ({
   isFeatured = false,
 }) => {
   const { language } = useAppStore();
-  const viewDetailsLabel = language === 'en' ? 'Explore' : 'استكشف';
+  const isEn = language === "en";
 
   return (
     <Link href={`/products/${id}`} className="block h-full group">
-      <article className="h-full rounded-[32px] overflow-hidden bg-white/60 dark:bg-white/5 backdrop-blur-2xl border border-white/40 dark:border-white/10 hover:border-secondary/40 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 flex flex-col relative">
-        
-        {/* Floating Badge */}
-        <div className="absolute top-5 left-5 z-20 flex gap-2">
-          <span className="font-label-sm text-[10px] px-4 py-1.5 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-md text-primary uppercase font-bold tracking-widest shadow-sm">
-            {category}
-          </span>
-          {isFeatured && (
-            <span className="font-label-sm text-[10px] px-4 py-1.5 rounded-full bg-secondary/90 backdrop-blur-md text-on-secondary uppercase font-bold tracking-widest shadow-sm">
-              {language === 'en' ? 'Featured' : 'مميز'}
-            </span>
-          )}
-        </div>
-
-        {/* Image Section */}
-        <div className="relative overflow-hidden aspect-[4/3] bg-surface-container-high w-full">
+      <article className="botanical-card h-full rounded-[28px] p-3.5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 relative">
+        {/* Image Frame */}
+        <div className="relative aspect-[4/3] rounded-[20px] overflow-hidden bg-[#FAF8F2] dark:bg-[#122318]">
           {image ? (
             <img
               src={getAssetUrl(image)}
               alt={name}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-surface-container-high">
-              <span className="text-[10px] font-label-sm font-bold text-outline uppercase tracking-wider">No Image</span>
+            <div className="w-full h-full flex items-center justify-center text-xs font-bold text-[#526458] dark:text-[#A9BCB0]">
+              {isEn ? "No Image" : "بدون صورة"}
             </div>
           )}
-          {/* Glass Gradient overlay at bottom of image */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+          {/* Category Pill */}
+          <span className="absolute top-3 start-3 px-3 py-1 rounded-full bg-[#0F381E]/90 dark:bg-[#84CC5C] text-white dark:text-[#06160B] text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-md shadow-sm">
+            {category}
+          </span>
+
+          {isFeatured && (
+            <span className="absolute top-3 end-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 dark:bg-[#0D1A12]/90 text-[#0F381E] dark:text-[#84CC5C] text-[10px] font-bold shadow-sm">
+              <FiCheckCircle className="w-3 h-3" />
+              {isEn ? "Organic" : "عضوي"}
+            </span>
+          )}
         </div>
 
-        {/* Content Section */}
-        <div className="p-6 md:p-8 flex flex-col flex-grow relative z-10 bg-white/60 dark:bg-white/5 backdrop-blur-2xl">
-          <h3 className="font-headline-sm text-[22px] font-bold text-primary mb-3 line-clamp-1 group-hover:text-secondary transition-colors">
-            {name}
-          </h3>
-          <p className="font-body-sm text-[15px] text-on-surface-variant leading-relaxed line-clamp-2 mb-8 flex-grow">
-            {description}
-          </p>
+        {/* Content */}
+        <div className="pt-4 px-1.5 pb-1 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 className="font-serif-editorial text-xl font-bold text-[#0F2918] dark:text-white mb-1.5 line-clamp-1 group-hover:text-[#5C8D2E] dark:group-hover:text-[#84CC5C] transition-colors">
+              {name}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#526458] dark:text-[#A9BCB0] line-clamp-2 leading-relaxed mb-4">
+              {description}
+            </p>
+          </div>
 
-          <div className="flex items-center gap-2 mt-auto font-label-sm text-[12px] font-bold text-secondary uppercase tracking-widest">
-            {viewDetailsLabel}
-            <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+          <div className="pt-3 border-t border-[#0F381E]/10 dark:border-white/10 flex items-center justify-between">
+            <span className="text-[11px] font-extrabold text-[#5C8D2E] dark:text-[#84CC5C] uppercase tracking-wider">
+              {isEn ? "View Specifications" : "المواصفات الفنية"}
+            </span>
+            <span className="w-9 h-9 rounded-full bg-[#0F381E] dark:bg-[#84CC5C] text-white dark:text-[#06160B] flex items-center justify-center group-hover:bg-[#5C8D2E] transition-colors shadow-sm">
+              <FiArrowRight className={`w-4 h-4 ${isEn ? "" : "rotate-180"}`} />
+            </span>
           </div>
         </div>
       </article>

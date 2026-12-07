@@ -2,59 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Signika+Negative:wght@300;400;600;700&family=Cairo:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
-    --color-primary:                  #3C6501;
+    --color-primary:                  #0F381E;
     --color-on-primary:               #ffffff;
-    --color-primary-container:        #274201;
-    --color-on-primary-container:     #e9f5d6;
-    --color-primary-fixed:            #e9f5d6;
-    --color-primary-fixed-dim:        #c7e69d;
-    --color-on-primary-fixed:         #152400;
-    --color-on-primary-fixed-variant: #3C6501;
+    --color-primary-container:        #144727;
+    --color-on-primary-container:     #e8f5e9;
+    --color-primary-fixed:            #e6efd8;
+    --color-primary-fixed-dim:        #c7e0a8;
+    --color-on-primary-fixed:         #0a2413;
+    --color-on-primary-fixed-variant: #0F381E;
 
-    --color-secondary:                #DE7047;
+    --color-secondary:                #5C8D2E;
     --color-on-secondary:             #ffffff;
-    --color-secondary-container:      #f8a400;
-    --color-on-secondary-container:   #3e1605;
-    --color-secondary-fixed:          #ffe4d6;
-    --color-secondary-fixed-dim:      #fdbca3;
-    --color-on-secondary-fixed:       #3e1605;
-    --color-on-secondary-fixed-variant: #b24823;
+    --color-secondary-container:      #7AB33D;
+    --color-on-secondary-container:   #ffffff;
+    --color-secondary-fixed:          #e9f4d8;
+    --color-secondary-fixed-dim:      #c6e39b;
+    --color-on-secondary-fixed:       #162a06;
+    --color-on-secondary-fixed-variant:#3f681a;
 
-    --color-tertiary:                 #274201;
+    --color-tertiary:                 #D4A017;
     --color-on-tertiary:              #ffffff;
-    --color-tertiary-container:       #4d7c08;
-    --color-on-tertiary-container:    #f7fee7;
-    --color-tertiary-fixed:           #ecfccb;
-    --color-tertiary-fixed-dim:       #bef264;
-    --color-on-tertiary-fixed:        #1a2e05;
-    --color-on-tertiary-fixed-variant:#3f6212;
+    --color-tertiary-container:       #fef3c7;
+    --color-on-tertiary-container:    #451a03;
+    --color-tertiary-fixed:           #fef3c7;
+    --color-tertiary-fixed-dim:       #fde68a;
+    --color-on-tertiary-fixed:        #451a03;
+    --color-on-tertiary-fixed-variant:#92400e;
 
     --color-surface:                  #ffffff;
-    --color-surface-dim:              #f4f7ee;
+    --color-surface-dim:              #F2EFE4;
     --color-surface-bright:           #ffffff;
     --color-surface-container-lowest: #ffffff;
-    --color-surface-container-low:    #fbfdf9;
-    --color-surface-container:        #f1f6ea;
-    --color-surface-container-high:   #e6eed8;
-    --color-surface-container-highest:#d9e5c5;
-    --color-surface-variant:          #e6eed8;
-    --color-surface-tint:             #3C6501;
+    --color-surface-container-low:    #FAF8F2;
+    --color-surface-container:        #F3F0E6;
+    --color-surface-container-high:   #E9ECD9;
+    --color-surface-container-highest:#DCE4CC;
+    --color-surface-variant:          #E8E6DA;
+    --color-surface-tint:             #0F381E;
 
-    --color-on-surface:               #151616;
-    --color-on-surface-variant:       #818282;
-    --color-on-background:            #151616;
-    --color-background:               #ffffff;
+    --color-on-surface:               #0F2918;
+    --color-on-surface-variant:       #526458;
+    --color-on-background:            #0F2918;
+    --color-background:               #F7F5EE;
 
-    --color-outline:                  #3C6501;
-    --color-outline-variant:          #c7e69d;
+    --color-outline:                  #0F381E;
+    --color-outline-variant:          #DDE2D4;
 
-    --color-inverse-surface:          #274201;
-    --color-inverse-on-surface:       #f1f6ea;
-    --color-inverse-primary:          #a3e635;
+    --color-inverse-surface:          #0F381E;
+    --color-inverse-on-surface:       #F7F5EE;
+    --color-inverse-primary:          #84CC5C;
 
     --color-error:                    #ba1a1a;
     --color-on-error:                 #ffffff;
@@ -63,55 +63,55 @@
   }
 
   .dark {
-    --color-primary:                  #95d5b2;
-    --color-on-primary:               #081c15;
-    --color-primary-container:        #1b4332;
-    --color-on-primary-container:     #d8f3dc;
-    --color-primary-fixed:            #d8f3dc;
-    --color-primary-fixed-dim:        #95d5b2;
-    --color-on-primary-fixed:         #040f0b;
-    --color-on-primary-fixed-variant: #b7e4c7;
+    --color-primary:                  #84CC5C;
+    --color-on-primary:               #06160B;
+    --color-primary-container:        #133A22;
+    --color-on-primary-container:     #E3F7E9;
+    --color-primary-fixed:            #1A472B;
+    --color-primary-fixed-dim:        #84CC5C;
+    --color-on-primary-fixed:         #040F08;
+    --color-on-primary-fixed-variant: #B7E4C7;
 
-    --color-secondary:                #f4a261;
-    --color-on-secondary:             #421500;
-    --color-secondary-container:      #8c3b17;
-    --color-on-secondary-container:   #ffddc7;
-    --color-secondary-fixed:          #ffddc7;
-    --color-secondary-fixed-dim:      #f4a261;
-    --color-on-secondary-fixed:       #290b00;
-    --color-on-secondary-fixed-variant:#ffb885;
+    --color-secondary:                #4ADE80;
+    --color-on-secondary:             #041A0D;
+    --color-secondary-container:      #1B4D2E;
+    --color-on-secondary-container:   #D1FAE5;
+    --color-secondary-fixed:          #1B4D2E;
+    --color-secondary-fixed-dim:      #4ADE80;
+    --color-on-secondary-fixed:       #041A0D;
+    --color-on-secondary-fixed-variant:#A7F3D0;
 
-    --color-tertiary:                 #a7ccaf;
-    --color-on-tertiary:              #0a2211;
-    --color-tertiary-container:       #2b4a33;
-    --color-on-tertiary-container:    #cfe4d4;
-    --color-tertiary-fixed:           #cfe4d4;
-    --color-tertiary-fixed-dim:       #8ab894;
-    --color-on-tertiary-fixed:        #041208;
-    --color-on-tertiary-fixed-variant:#cfe4d4;
+    --color-tertiary:                 #FACC15;
+    --color-on-tertiary:              #291C00;
+    --color-tertiary-container:       #423003;
+    --color-on-tertiary-container:    #FEF08A;
+    --color-tertiary-fixed:           #423003;
+    --color-tertiary-fixed-dim:       #FACC15;
+    --color-on-tertiary-fixed:        #1F1500;
+    --color-on-tertiary-fixed-variant:#FEF08A;
 
-    --color-surface:                  #121a14;
-    --color-surface-dim:              #0c130e;
-    --color-surface-bright:           #243026;
-    --color-surface-container-lowest: #070c08;
-    --color-surface-container-low:    #121a14;
-    --color-surface-container:        #19231c;
-    --color-surface-container-high:   #202c23;
-    --color-surface-container-highest:#28362b;
-    --color-surface-variant:          #3e4c3f;
-    --color-surface-tint:             #95d5b2;
+    --color-surface:                  #0D1A12;
+    --color-surface-dim:              #07100A;
+    --color-surface-bright:           #182E20;
+    --color-surface-container-lowest: #060D08;
+    --color-surface-container-low:    #0D1A12;
+    --color-surface-container:        #122318;
+    --color-surface-container-high:   #182E20;
+    --color-surface-container-highest:#203B2A;
+    --color-surface-variant:          #243E2D;
+    --color-surface-tint:             #84CC5C;
 
-    --color-on-surface:               #e5ece6;
-    --color-on-surface-variant:       #c2ccc3;
-    --color-on-background:            #f5f9f6;
-    --color-background:               #121a14;
+    --color-on-surface:               #EEF5F0;
+    --color-on-surface-variant:       #A9BCB0;
+    --color-on-background:            #F2F7F3;
+    --color-background:               #08120C;
 
-    --color-outline:                  #829586;
-    --color-outline-variant:          #3e4c3f;
+    --color-outline:                  #7EA38C;
+    --color-outline-variant:          #203728;
 
-    --color-inverse-surface:          #e5ece6;
-    --color-inverse-on-surface:       #121a14;
-    --color-inverse-primary:          #2d6a4f;
+    --color-inverse-surface:          #F7F5EE;
+    --color-inverse-on-surface:       #0F2918;
+    --color-inverse-primary:          #0F381E;
 
     --color-error:                    #ffb4ab;
     --color-on-error:                 #690005;
@@ -120,17 +120,48 @@
   }
 
   html {
-    @apply bg-background text-on-surface;
+    @apply bg-background text-on-surface scroll-smooth;
     background-color: var(--color-background);
   }
 
   body {
-    @apply bg-background text-on-surface antialiased;
-    font-family: 'Signika Negative', 'Cairo', sans-serif;
+    @apply bg-background text-on-surface antialiased transition-colors duration-300;
+    font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Signika Negative', 'Cairo', sans-serif;
-    letter-spacing: -0.01em;
+  h1, h2, h3, .font-serif-editorial {
+    font-family: 'Playfair Display', 'Cairo', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  }
+}
+
+@layer utilities {
+  .botanical-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(15, 56, 30, 0.08);
+    box-shadow: 0 12px 36px rgba(15, 56, 30, 0.06);
+  }
+  .dark .botanical-card {
+    background-color: rgba(18, 35, 24, 0.85);
+    border: 1px solid rgba(132, 204, 92, 0.16);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(18px);
+  }
+
+  .botanical-pill-bar {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 56, 30, 0.08);
+    box-shadow: 0 16px 45px rgba(15, 56, 30, 0.08);
+    backdrop-filter: blur(20px);
+  }
+  .dark .botanical-pill-bar {
+    background-color: rgba(15, 31, 21, 0.9);
+    border: 1px solid rgba(132, 204, 92, 0.2);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(20px);
   }
 }

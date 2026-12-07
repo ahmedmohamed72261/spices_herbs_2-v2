@@ -1,164 +1,192 @@
-import { useEffect, useRef } from 'react';
-import Layout from '@/components/Layout';
-import { motion, useInView } from 'framer-motion';
-import { useAppStore } from '@/store';
-import { translations } from '@/lib/translations';
-import { getAssetUrl } from '@/lib/api';
-import { FiUsers, FiAward, FiMail, FiLinkedin } from 'react-icons/fi';
-import { useApi } from '@/hooks/useApi';
+import { useEffect } from "react";
+import Layout from "@/components/Layout";
+import PageHero from "@/components/PageHero";
+import { useAppStore } from "@/store";
+import { translations } from "@/lib/translations";
+import { getAssetUrl } from "@/lib/api";
+import { FiAward, FiLinkedin, FiMail, FiUsers } from "react-icons/fi";
+import { useApi } from "@/hooks/useApi";
 
-/* ── Floating orb for Glassmorphism ────────────────────────── */
-function Orb({ className }: { className: string }) {
-  return (
-    <motion.div
-      className={`absolute rounded-full blur-[80px] pointer-events-none ${className}`}
-      animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-      transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-    />
-  );
-}
-
-/* ── Scroll-triggered reveal ───────────────────────────────── */
-function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string; }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  return (
-    <motion.div ref={ref} initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }} className={className}>
-      {children}
-    </motion.div>
-  );
-}
+const fallbackTeam = [
+  {
+    id: "t1",
+    name_en: "Dr. Tarek Mansour",
+    name_ar: "د. طارق منصور",
+    position_en: "Chief Agronomist",
+    position_ar: "رئيس مهندسي الزراعة",
+    bio_en: "Leading organic farm qualification and sustainable soil programs across Fayoum and Minya.",
+    bio_ar: "يشرف على تأهيل المزارع العضوية وبرامج الاستدامة في الفيوم والمنيا.",
+    image: "/images/team/team-1.jpg",
+    email: "export@falconherbs.com",
+  },
+  {
+    id: "t2",
+    name_en: "Salma Ibrahim",
+    name_ar: "سلمى إبراهيم",
+    position_en: "Global Export Lead",
+    position_ar: "رئيسة قطاع التصدير",
+    bio_en: "Managing container contracts, international tenders, and buyer relations across 50+ markets.",
+    bio_ar: "إدارة عقود التصدير والمناقصات الدولية وعلاقات المشترين في أكثر من 50 سوقاً.",
+    image: "/images/team/team-2.jpg",
+    email: "sales@falconherbs.com",
+  },
+  {
+    id: "t3",
+    name_en: "Karim Adel",
+    name_ar: "كريم عادل",
+    position_en: "ISO Quality Director",
+    position_ar: "مدير الجودة والمختبرات",
+    bio_en: "Directing ISO 17025 lab screening, microbial safety, and steam sterilization protocols.",
+    bio_ar: "إدارة الفحوص المخبرية وسلامة الغذاء وبروتوكولات التعقيم بالبخار.",
+    image: "/images/team/team-3.jpg",
+    email: "quality@falconherbs.com",
+  },
+  {
+    id: "t4",
+    name_en: "Nadia El-Masry",
+    name_ar: "نادية المصري",
+    position_en: "Freight & Customs Head",
+    position_ar: "مديرة الشحن والجمارك",
+    bio_en: "Overseeing FOB/CIF ocean freight routing, EUR.1 origin docs, and 48h sample dispatch.",
+    bio_ar: "الإشراف على الشحن البحري والجوي ومستندات المنشأ وإرسال العينات خلال 48 ساعة.",
+    image: "/images/team/team-4.jpg",
+    email: "logistics@falconherbs.com",
+  },
+];
 
 const Team = () => {
   const { language } = useAppStore();
   const t = translations[language];
   const page = t.teamPage;
-  const isEn = language === 'en';
-  
+  const isEn = language === "en";
+
   const { teamMembers, loading: apiLoading, fetchTeamMembers } = useApi();
   const loading = apiLoading.teamMembers;
 
   useEffect(() => {
-    if (teamMembers.length === 0) {
-      fetchTeamMembers();
-    }
+    if (teamMembers.length === 0) fetchTeamMembers();
   }, [teamMembers.length]);
+
+  const membersToShow = teamMembers.length > 0 ? teamMembers : fallbackTeam;
 
   return (
     <Layout title={t.nav.team}>
-      {/* ══════════════════════════════════════════════════════
-          §1  HERO — Glassmorphism & Image Overlay
-      ════════════════════════════════════════════════════ */}
-      <section className={`relative h-[60vh] min-h-[500px] flex flex-col justify-center overflow-hidden ${isEn ? "" : "rtl"}`}>
-        <div className="absolute inset-0 z-0">
-          <img src="/images/about.jpg" alt="Our Team" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/60 dark:bg-black/70 backdrop-blur-[2px]" />
-        </div>
-        <div className="relative z-10 max-w-[1240px] mx-auto px-6 lg:px-12 w-full text-center flex flex-col items-center mt-20">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8 px-5 py-2.5 rounded-full bg-white/10 dark:bg-white/5 backdrop-blur-md border border-white/20 dark:border-white/10 shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-            <span className="font-label-sm text-[11px] tracking-[0.2em] text-white uppercase font-bold">{page.heroBadge}</span>
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }} className="font-headline-lg text-[48px] md:text-[80px] font-bold text-white tracking-tight mb-6">{t.team.title}</motion.h1>
-          <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }} className="text-white/80 text-[18px] md:text-[22px] leading-relaxed max-w-2xl font-body-lg">{t.team.subtitle}</motion.p>
-        </div>
-      </section>
+      <PageHero
+        badge={page.heroBadge}
+        title={t.team.title}
+        subtitle={t.team.subtitle}
+        breadcrumbs={[
+          { label: t.nav.home, href: "/" },
+          { label: t.nav.team },
+        ]}
+      />
 
-      {/* ══════════════════════════════════════════════════════
-          §2  DYNAMIC TEAM MEMBERS — Frosted Glass Grid
-      ════════════════════════════════════════════════════ */}
-      <section className={`relative w-full bg-background py-28 lg:py-40 overflow-hidden ${isEn ? "" : "rtl"}`}>
-        <Orb className="w-[800px] h-[800px] bg-secondary/10 top-0 left-0" />
-        <Orb className="w-[600px] h-[600px] bg-primary/5 bottom-0 right-0" />
-
-        <div className="max-w-[1240px] mx-auto px-6 lg:px-12 relative z-10">
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-            {/* Lead Story / Description Panel */}
-            <div className="lg:col-span-2">
-              <Reveal>
-                <div className="p-10 md:p-14 h-full rounded-[40px] bg-white/70 dark:bg-white/5 backdrop-blur-2xl border border-white/50 dark:border-white/10 shadow-2xl relative overflow-hidden">
-                  <div className="w-20 h-20 rounded-full bg-secondary/15 text-secondary flex items-center justify-center mb-10 shadow-inner">
-                    <FiUsers className="w-10 h-10" />
-                  </div>
-                  <h2 className="font-headline-lg text-[36px] md:text-[48px] font-bold text-primary tracking-tight mb-8">
-                    {isEn ? "Our Agricultural & Export Experts" : "خبراء الزراعة والتصدير لدينا"}
-                  </h2>
-                  <div className="font-body-lg text-[18px] text-on-surface-variant leading-relaxed max-w-2xl space-y-6">
-                    <p>{isEn ? "Together, we share a singular vision: to cultivate and deliver the finest organic herbs while empowering our local farming communities." : "معًا، نتشارك رؤية واحدة: زراعة وتقديم أفضل الأعشاب العضوية مع تمكين مجتمعاتنا الزراعية المحلية."}</p>
-                  </div>
-                </div>
-              </Reveal>
+      <section className={`py-16 lg:py-24 pb-28 bg-[#F7F5EE] dark:bg-[#08120C] min-h-[60vh] ${isEn ? "" : "rtl"}`}>
+        <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
+          {/* Leadership Highlight Banner */}
+          <div className="botanical-card rounded-[32px] p-7 sm:p-10 mb-14 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div className="max-w-2xl space-y-3">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#5C8D2E] dark:text-[#84CC5C] block">
+                {isEn ? "Agronomy & Export Leadership" : "قيادة الزراعة والتصدير"}
+              </span>
+              <h2 className="font-serif-editorial text-3xl sm:text-4xl font-extrabold text-[#0F381E] dark:text-white leading-tight">
+                {isEn
+                  ? "Expertise Rooted in Botanical Precision"
+                  : "خبرة متجذرة في الدقة النباتية والتصدير"}
+              </h2>
+              <p className="text-sm sm:text-base text-[#526458] dark:text-[#A9BCB0] leading-relaxed">
+                {isEn
+                  ? "Our agronomists, ISO quality engineers, and freight specialists oversee every lot from fertile Nile Valley farms to international ports."
+                  : "يشرف مهندسونا الزراعيون ومراقبو الجودة وفريق اللوجستيات على كل شحنة من مزارع وادي النيل إلى الموانئ الدولية."}
+              </p>
             </div>
 
-            {/* Side Stat Panel */}
-            <div className="lg:col-span-1">
-              <Reveal delay={0.2}>
-                <div className="p-10 h-full rounded-[40px] bg-primary text-surface backdrop-blur-2xl border border-primary-container shadow-2xl relative overflow-hidden flex flex-col justify-center">
-                  <div className="absolute top-0 right-0 p-8 opacity-20"><FiAward className="w-32 h-32" /></div>
-                  <div className="relative z-10">
-                    <div className="font-headline-lg text-[80px] font-bold text-secondary mb-2">25+</div>
-                    <h3 className="font-headline-sm text-[24px] font-bold mb-4">{isEn ? "Years of Combined Experience" : "سنوات من الخبرة المتراكمة"}</h3>
-                    <p className="font-body-sm text-[15px] opacity-80 leading-relaxed">
-                      {isEn ? "Our leadership team brings decades of agricultural and export expertise to every shipment." : "يجلب فريق القيادة لدينا عقودًا من الخبرة الزراعية والتصديرية لكل شحنة."}
-                    </p>
-                  </div>
+            <div className="rounded-2xl bg-[#0F381E] dark:bg-[#122B1B] text-white px-7 py-5 flex items-center gap-4 shrink-0 shadow-xl border border-[#84CC5C]/25">
+              <FiAward className="w-10 h-10 text-[#84CC5C]" />
+              <div>
+                <div className="font-serif-editorial text-3xl font-extrabold !text-white leading-none">
+                  50+
                 </div>
-              </Reveal>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#C7E0A8] mt-1">
+                  {isEn ? "Industry Specialists" : "خبير متخصص"}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Dynamic Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Team Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
             {loading ? (
-              [1,2,3].map((i) => (
-                <div key={i} className="p-10 rounded-[32px] bg-white/40 dark:bg-white/5 border border-white/20 h-[400px] animate-pulse" />
+              [1, 2, 3, 4].map((i) => (
+                <div key={i} className="botanical-card rounded-[28px] p-5 h-[360px] animate-pulse" />
               ))
-            ) : teamMembers.map((member, i) => (
-              <Reveal key={member.id} delay={i * 0.1}>
-                <div className="p-10 rounded-[40px] bg-white/70 dark:bg-white/5 backdrop-blur-2xl border border-white/50 dark:border-white/10 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col h-full group">
-                  {/* Avatar */}
-                  <div className="w-24 h-24 rounded-full overflow-hidden mb-6 border border-white/40 shadow-inner">
-                    {member.image ? (
-                      <img src={getAssetUrl(member.image)} alt={isEn ? member.name_en : member.name_ar} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                    ) : (
-                      <div className="w-full h-full bg-surface-container flex items-center justify-center"><FiUsers className="w-8 h-8 text-primary/50" /></div>
-                    )}
-                  </div>
-                  
-                  <h3 className="font-headline-sm text-[26px] font-bold text-primary mb-2 group-hover:text-secondary transition-colors">
-                    {isEn ? member.name_en : member.name_ar}
-                  </h3>
-                  <div className="mb-6">
-                    <span className="inline-block px-4 py-1.5 bg-secondary/15 text-secondary rounded-full font-label-sm text-[11px] font-bold uppercase tracking-widest">
-                      {isEn ? member.position_en : member.position_ar}
-                    </span>
-                  </div>
-                  <p className="font-body-md text-[16px] text-on-surface-variant leading-relaxed flex-grow">
-                    {isEn ? member.bio_en : member.bio_ar}
-                  </p>
-                  
-                  {/* Social Links */}
-                  <div className="flex items-center gap-4 pt-8 mt-auto border-t border-outline-variant/30">
-                    {member.email && (
-                      <a href={`mailto:${member.email}`} className="w-12 h-12 rounded-full bg-white/80 dark:bg-white/10 hover:bg-primary text-primary hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm border border-white/40 dark:border-white/10">
-                        <FiMail className="w-5 h-5" />
-                      </a>
-                    )}
-                    {member.linkedin && (
-                      <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-white/80 dark:bg-white/10 hover:bg-[#0A66C2] text-primary hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm border border-white/40 dark:border-white/10">
-                        <FiLinkedin className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+            ) : (
+              membersToShow.map((member: any, i: number) => {
+                const fallbackImg = `/images/team/team-${(i % 4) + 1}.jpg`;
+                const imgSrc = getAssetUrl(member.image) || fallbackImg;
+                return (
+                  <div
+                    key={member.id}
+                    className="botanical-card group rounded-[28px] p-4 flex flex-col justify-between hover:-translate-y-1.5 transition-all"
+                  >
+                    <div>
+                      <div className="h-60 rounded-[20px] overflow-hidden bg-[#FAF8F2] dark:bg-[#122318] mb-5">
+                        {imgSrc ? (
+                          <img
+                            src={imgSrc}
+                            alt={isEn ? member.name_en : member.name_ar}
+                            onError={(e) => {
+                              if (!e.currentTarget.src.endsWith(fallbackImg)) {
+                                e.currentTarget.src = fallbackImg;
+                              }
+                            }}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-[#526458]">
+                            <FiUsers className="w-10 h-10" />
+                          </div>
+                        )}
+                      </div>
 
+                      <h3 className="font-serif-editorial text-xl font-bold text-[#0F2918] dark:text-white mb-1">
+                        {isEn ? member.name_en : member.name_ar}
+                      </h3>
+                      <span className="inline-block px-3 py-1 rounded-full bg-[#0F381E]/10 dark:bg-[#84CC5C]/15 text-[#0F381E] dark:text-[#84CC5C] text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                        {isEn ? member.position_en : member.position_ar}
+                      </span>
+                      <p className="text-xs sm:text-sm text-[#526458] dark:text-[#A9BCB0] leading-relaxed mb-5">
+                        {isEn ? member.bio_en : member.bio_ar}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-3 pt-4 border-t border-[#0F381E]/10 dark:border-white/10">
+                      {member.email && (
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="w-9 h-9 rounded-full bg-[#0F381E]/10 dark:bg-[#84CC5C]/15 hover:bg-[#0F381E] dark:hover:bg-[#84CC5C] text-[#0F381E] dark:text-[#84CC5C] hover:text-white dark:hover:text-[#06160B] flex items-center justify-center transition-colors"
+                        >
+                          <FiMail className="w-4 h-4" />
+                        </a>
+                      )}
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-9 h-9 rounded-full bg-[#0F381E]/10 dark:bg-[#84CC5C]/15 hover:bg-[#0A66C2] text-[#0F381E] dark:text-[#84CC5C] hover:text-white flex items-center justify-center transition-colors"
+                        >
+                          <FiLinkedin className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
         </div>
       </section>
-
     </Layout>
   );
 };
